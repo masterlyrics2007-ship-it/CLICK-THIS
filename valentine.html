@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>For My Baby :3</title>
+    <style>
+        :root {
+            --bg1: #6e3234;
+            --bg2: #f09075;
+            --card: rgba(228, 93, 93, 0.861);
+            --yes: #701b13;
+            --yesHover: #ff8a75;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+            font-family: system-ui, sans-serif;
+            padding: 16px;
+        }
+
+        main.card {
+            width: min(800px, 92vw);
+            padding: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            border-radius: 22px;
+            box-shadow: 0 18px 60px rgba(0,0,0,0.15);
+        }
+
+        .heart-gif {
+            width: min(300px, 80vw);
+            margin: 0 auto 12px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 44px);
+            margin: 8px 0 12px;
+            color: #701b13;
+        }
+
+        .tease {
+            font-size: 19px;
+            color: #410303;
+            margin-bottom: 17px;
+            min-height: 20px;
+        }
+
+        .button-zone {
+            position: relative;
+            width: min(520px, 92%);
+            height: 150px;
+            margin: 0 auto 10px;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 14px 22px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            transition: transform .12s ease, background .12s ease;
+        }
+
+        #yesBtn {
+            left: 18%;
+            background: var(--yes);
+            color: white;
+        }
+
+            #yesBtn:hover {
+                background: var(--yesHover);
+            }
+
+        #noBtn {
+            left: 62%;
+            background: #701b13;
+            color: #ffffff;
+        }
+
+        .result {
+            display: none;
+            margin-top: 18px;
+        }
+
+            .result img {
+                width: min(700px, 80vw);
+                margin-bottom: 14px;
+            }
+
+            .result p {
+                font-size: clamp(18px, 3vw, 22px);
+                color: #2b0202;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Audio for Yes & No -->
+    <audio id="yesSound" src="rpreplay-final1589256265.mp3" preload="auto"></audio>
+    <audio id="noSound" src="fahhhhh (1).mp3" preload="auto"></audio>
+
+    <main class="card">
+        <img src="I Love You Hearts GIF.gif" class="heart-gif" alt="Hearts GIF" />
+
+        <h1>Ayesha, Will You Be My Valentine?🥺</h1>
+
+        <!-- teasing text
+             will update on each No click -->
+        <div class="tease" id="tease"></div>
+
+        <section class="button-zone" id="zone">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </section>
+
+        <section class="result" id="result">
+            <img id="fireworkGif" src="Fireworks GIF.gif" alt="Fireworks GIF" />
+            <p id="resultText" style="font-family: fantasy;">
+                Ayesha, I'm so lucky to have you in my life. You mean everything to me, and I want to spend every Valentine's Day with you. Thank you for being my partner, friend, and loved one.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const zone = document.getElementById("zone");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const tease = document.getElementById("tease");
+
+        const result = document.getElementById("result");
+        const fireworkGif = document.getElementById("fireworkGif");
+        const resultText = document.getElementById("resultText");
+
+        const teaseMessages = [
+            "Are you sure baby?",
+            "Think again cutie!",
+            "common now!",
+            "you can't run from me!",
+            "stop it ayeshu 😔",
+            "you have no way out!",
+            "Nooo... 😢",
+            "Please say yes!"
+        ];
+        let teaseIndex = 0;
+
+        function moveNo() {
+            // Move the button randomly
+            const rect = zone.getBoundingClientRect();
+            const b = noBtn.getBoundingClientRect();
+            let newLeft = Math.random() * (rect.width - b.width);
+            let newTop = Math.random() * (rect.height - b.height);
+            noBtn.style.left = newLeft + "px";
+            noBtn.style.top = newTop + "px";
+
+            // play no sound
+            document.getElementById("noSound").play();
+
+            // show tease message
+            tease.textContent = teaseMessages[teaseIndex % teaseMessages.length];
+            teaseIndex++;
+        }
+
+        noBtn.addEventListener("click", moveNo);
+
+        yesBtn.addEventListener("click", () => {
+            document.getElementById("yesSound").play();
+            zone.style.display = "none";
+            tease.style.display = "none";
+            result.style.display = "block";
+
+            fireworkGif.style.display = "block";
+            resultText.style.display = "none";
+
+            setTimeout(() => {
+                fireworkGif.style.display = "none";
+                resultText.style.display = "block";
+            }, 2200); // show message after 1 second
+        });
+    </script>
+
+</body>
+</html>
